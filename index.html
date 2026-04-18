@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Hiring Intelligence System | Smart Resume Analyzer</title>
+  <meta name="description" content="Advanced AI-powered hiring intelligence system. Upload resumes, match job descriptions, analyze skill gaps, and get smart hiring recommendations with bias-free analysis."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">HireIQ</span>
+        <span class="logo-badge">AI</span>
+      </div>
+      <nav class="header-nav">
+        <span class="nav-tag">Bias-Free</span>
+        <span class="nav-tag">Skills-First</span>
+        <span class="nav-tag">Smart Hiring</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-chip">
+        <span class="chip-dot"></span>
+        Advanced Hiring Intelligence
+      </div>
+      <h1 class="hero-title">
+        AI-Powered <span class="gradient-text">Smart Hiring</span><br/>
+        Intelligence System
+      </h1>
+      <p class="hero-sub">
+        Go beyond resume screening. Predict potential, detect bias, analyze skill gaps,
+        and make intelligent, fair hiring decisions powered by AI.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <main class="app-container">
+
+    <!-- Step Indicators -->
+    <div class="steps-track">
+      <div class="step-item active" id="step-indicator-1">
+        <div class="step-circle">1</div>
+        <span>Resume</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-indicator-2">
+        <div class="step-circle">2</div>
+        <span>Job Description</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-indicator-3">
+        <div class="step-circle">3</div>
+        <span>Analysis</span>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-indicator-4">
+        <div class="step-circle">4</div>
+        <span>Results</span>
+      </div>
+    </div>
+
+    <!-- Input Panel -->
+    <div class="input-panel" id="input-panel">
+      <div class="panel-grid">
+
+        <!-- Resume Input -->
+        <div class="card input-card" id="resume-card">
+          <div class="card-header">
+            <div class="card-icon resume-icon">📄</div>
+            <div>
+              <h2 class="card-title">Resume / CV</h2>
+              <p class="card-desc">Paste the candidate's resume text</p>
+            </div>
+          </div>
+          <textarea
+            id="resume-input"
+            class="text-area"
+            placeholder="Paste resume content here...
+
+Example:
+John Doe | Software Engineer
+Skills: Python, TensorFlow, Scikit-learn, SQL, Docker
+Experience: 3 years at XYZ Corp — Built ML pipelines, deployed models
+Projects: Fraud Detection System (98% accuracy), NLP Chatbot
+Achievements: Reduced model inference time by 40%
+Education: B.Tech Computer Science"
+            rows="14"
+          ></textarea>
+          <div class="char-count" id="resume-count">0 characters</div>
+        </div>
+
+        <!-- Job Description Input -->
+        <div class="card input-card" id="jd-card">
+          <div class="card-header">
+            <div class="card-icon jd-icon">🏢</div>
+            <div>
+              <h2 class="card-title">Job Description</h2>
+              <p class="card-desc">Paste the job requirements & description</p>
+            </div>
+          </div>
+          <textarea
+            id="jd-input"
+            class="text-area"
+            placeholder="Paste job description here...
+
+Example:
+Senior ML Engineer
+Required Skills: Python, TensorFlow, PyTorch, MLOps, Docker, Kubernetes
+Experience: 4+ years in machine learning
+Responsibilities: Build production ML systems, optimize models
+Nice to have: Cloud (AWS/GCP), Apache Spark, React"
+            rows="14"
+          ></textarea>
+          <div class="char-count" id="jd-count">0 characters</div>
+        </div>
+      </div>
+
+      <!-- Quick Templates -->
+      <div class="templates-row">
+        <span class="templates-label">Quick Templates:</span>
+        <button class="template-btn" id="template-ml" onclick="loadTemplate('ml')">ML Engineer</button>
+        <button class="template-btn" id="template-web" onclick="loadTemplate('web')">Web Developer</button>
+        <button class="template-btn" id="template-data" onclick="loadTemplate('data')">Data Scientist</button>
+        <button class="template-btn" id="template-fresher" onclick="loadTemplate('fresher')">Fresher</button>
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="analyze-section">
+        <button class="analyze-btn" id="analyze-btn" onclick="analyzeResume()">
+          <span class="btn-icon">🔍</span>
+          <span class="btn-text">Analyze Resume</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <p class="analyze-note">Analysis is bias-free, skills-first, and takes ~2 seconds</p>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-panel" id="loading-panel" style="display:none;">
+      <div class="loading-card">
+        <div class="loading-steps">
+          <div class="load-step" id="ls-1">
+            <div class="load-dot"></div>
+            <span>Extracting Skills & Experience...</span>
+          </div>
+          <div class="load-step" id="ls-2">
+            <div class="load-dot"></div>
+            <span>Matching with Job Description...</span>
+          </div>
+          <div class="load-step" id="ls-3">
+            <div class="load-dot"></div>
+            <span>Analyzing Skill Gaps...</span>
+          </div>
+          <div class="load-step" id="ls-4">
+            <div class="load-dot"></div>
+            <span>Predicting Growth Potential...</span>
+          </div>
+          <div class="load-step" id="ls-5">
+            <div class="load-dot"></div>
+            <span>Running Authenticity Check...</span>
+          </div>
+          <div class="load-step" id="ls-6">
+            <div class="load-dot"></div>
+            <span>Generating Final Decision...</span>
+          </div>
+        </div>
+        <div class="loading-bar-wrap">
+          <div class="loading-bar" id="loading-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="results-panel" id="results-panel" style="display:none;">
+
+      <!-- Decision Banner -->
+      <div class="decision-banner" id="decision-banner">
+        <div class="decision-left">
+          <div class="decision-icon" id="decision-icon">✅</div>
+          <div>
+            <div class="decision-label">Final Recommendation</div>
+            <div class="decision-text" id="decision-text">Strong Hire</div>
+          </div>
+        </div>
+        <div class="decision-reason" id="decision-reason">
+          Loading...
+        </div>
+        <button class="reset-btn" onclick="resetAnalysis()">↩ New Analysis</button>
+      </div>
+
+      <!-- Score Cards -->
+      <div class="scores-row">
+        <div class="score-card" id="score-match">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="40"/>
+              <circle class="ring-fill match-ring" cx="50" cy="50" r="40" id="ring-match"/>
+            </svg>
+            <div class="score-center">
+              <span class="score-num" id="score-match-num">0</span>
+              <span class="score-pct">%</span>
+            </div>
+          </div>
+          <div class="score-label">Skill Match</div>
+          <div class="score-sub" id="score-match-sub">Score</div>
+        </div>
+
+        <div class="score-card" id="score-exp">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="40"/>
+              <circle class="ring-fill exp-ring" cx="50" cy="50" r="40" id="ring-exp"/>
+            </svg>
+            <div class="score-center">
+              <span class="score-num" id="score-exp-num">0</span>
+              <span class="score-pct">%</span>
+            </div>
+          </div>
+          <div class="score-label">Experience</div>
+          <div class="score-sub" id="score-exp-sub">Relevance</div>
+        </div>
+
+        <div class="score-card" id="score-potential">
+          <div class="potential-badge" id="potential-badge">HIGH</div>
+          <div class="potential-icon" id="potential-icon">🚀</div>
+          <div class="score-label">Growth Potential</div>
+          <div class="score-sub" id="potential-desc">Future Ready</div>
+        </div>
+
+        <div class="score-card" id="score-auth">
+          <div class="auth-icon" id="auth-icon">🛡️</div>
+          <div class="auth-status" id="auth-status">VERIFIED</div>
+          <div class="score-label">Authenticity</div>
+          <div class="score-sub" id="auth-sub">Resume Check</div>
+        </div>
+      </div>
+
+      <!-- Detailed Results Grid -->
+      <div class="results-grid">
+
+        <!-- Skills Extracted -->
+        <div class="result-card" id="rc-skills">
+          <div class="rc-header">
+            <span class="rc-icon">🎯</span>
+            <h3 class="rc-title">Skills Extracted</h3>
+          </div>
+          <div class="rc-body">
+            <div class="skill-groups" id="skills-output"></div>
+          </div>
+        </div>
+
+        <!-- Skill Gap -->
+        <div class="result-card" id="rc-gap">
+          <div class="rc-header">
+            <span class="rc-icon">⚠️</span>
+            <h3 class="rc-title">Skill Gap Analysis</h3>
+          </div>
+          <div class="rc-body">
+            <div id="skill-gap-output"></div>
+          </div>
+        </div>
+
+        <!-- Suggested Learning -->
+        <div class="result-card" id="rc-learn">
+          <div class="rc-header">
+            <span class="rc-icon">📚</span>
+            <h3 class="rc-title">Suggested Learning Path</h3>
+          </div>
+          <div class="rc-body">
+            <div id="learning-output"></div>
+          </div>
+        </div>
+
+        <!-- Authenticity Details -->
+        <div class="result-card" id="rc-auth">
+          <div class="rc-header">
+            <span class="rc-icon">🔒</span>
+            <h3 class="rc-title">Authenticity Analysis</h3>
+          </div>
+          <div class="rc-body">
+            <div id="auth-output"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Full Report Table -->
+      <div class="report-card">
+        <div class="rc-header">
+          <span class="rc-icon">📊</span>
+          <h3 class="rc-title">Complete Analysis Report</h3>
+          <button class="export-btn" onclick="exportReport()" id="export-btn">⬇ Export Report</button>
+        </div>
+        <div class="report-table-wrap">
+          <table class="report-table" id="report-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Finding</th>
+                <th>Score / Status</th>
+              </tr>
+            </thead>
+            <tbody id="report-tbody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>⚡ HireIQ — AI Hiring Intelligence System &nbsp;|&nbsp; Bias-Free &nbsp;·&nbsp; Skills-First &nbsp;·&nbsp; Fair Hiring</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
